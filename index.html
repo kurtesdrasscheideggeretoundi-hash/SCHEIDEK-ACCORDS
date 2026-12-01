@@ -1289,6 +1289,10 @@ loadChord(9,TEMPLATES.findIndex(function(t){return t.id==='m7';}));
 say('');
 })();
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script>
 </body>
 </html>
