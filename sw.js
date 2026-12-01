@@ -1,16 +1,27 @@
-const CACHE = 'carnet-accords-v3';
-const FILES = ['./', './index.html', './manifest.json'];
-self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+const CACHE = "app-v3";
+const FICHIERS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icone-192.png",
+  "./icone-512.png"
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)));
+  self.skipWaiting();
 });
-self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (ks) {
-    return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys().then(noms =>
+      Promise.all(noms.filter(n => n !== CACHE).map(n => caches.delete(n)))
+    )
+  );
 });
-self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (r) {
-    return r || fetch(e.request).catch(function () { return caches.match('./index.html'); });
-  }));
+
+self.addEventListener("fetch", e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request))
+  );
 });
