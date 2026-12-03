@@ -1,4 +1,4 @@
-const CACHE = "app-v3";
+const CACHE = "scheidek-v4";
 const FICHIERS = [
   "./",
   "./index.html",
@@ -15,7 +15,11 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys().then(noms =>
-      Promise.all(noms.filter(n => n !== CACHE).map(n => caches.delete(n)))
+      Promise.all(
+        noms
+          .filter(n => n.startsWith("scheidek-") && n !== CACHE)
+          .map(n => caches.delete(n))
+      )
     )
   );
 });
