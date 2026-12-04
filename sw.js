@@ -1,4 +1,5 @@
-const CACHE = 'carnet-accords-v4';
+const PREFIXE = 'carnet-accords-';
+const CACHE = PREFIXE + 'v4';
 const FICHIERS = [
   './',
   './index.html',
@@ -20,7 +21,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (ks) {
-      return Promise.all(ks.filter(function (k) { return k !== CACHE; })
+      return Promise.all(ks.filter(function (k) { return k.indexOf(PREFIXE) === 0 && k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
